@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VotreDev — Création de sites web sur mesure</title>
+<meta name="description" content="Création de sites web sur mesure pour indépendants, petites entreprises et associations : maquettes, design, développement et mise en ligne.">
+<link rel="canonical" href="https://votredev.fr/">
+<meta property="og:title" content="VotreDev — Création de sites web sur mesure">
+<meta property="og:description" content="Des sites rapides, responsive et optimisés pour les moteurs de recherche, de la définition du besoin à la mise en ligne.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://votredev.fr/">
+<meta property="og:image" content="https://votredev.fr/img/malte-events.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%232B46F5'/%3E%3Cpath d='M17 19 32 47' stroke='white' stroke-width='8' stroke-linecap='round' fill='none'/%3E%3Cpath d='M32 47 47 19' stroke='%23C8F0DD' stroke-width='8' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:'Bricolage';src:url(fonts/bricolage-Bold.woff) format('woff');font-weight:700;font-display:swap}
+@font-face{font-family:'Inter';src:url(fonts/inter-Regular.woff) format('woff');font-weight:400;font-display:swap}
+@font-face{font-family:'Inter';src:url(fonts/inter-Medium.woff) format('woff');font-weight:500;font-display:swap}
+@font-face{font-family:'Inter';src:url(fonts/inter-SemiBold.woff) format('woff');font-weight:600;font-display:swap}
+
+:root{
+  --paper:#F4F7FC;
+  --white:#FFFFFF;
+  --ink:#0E1A38;
+  --muted:#48557A;
+  --line:#D5DDEC;
+  --cobalt:#2B46F5;
+  --cobalt-dk:#1D33C7;
+  --mint:#C8F0DD;
+  --max:1120px;
+  --display:'Bricolage','Arial Narrow',Arial,sans-serif;
+  --body:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:var(--body);font-size:17px;line-height:1.65;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.05;letter-spacing:-.02em}
+
+/* ---------- boutons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 26px;border-radius:12px;font-weight:600;font-size:15.5px;text-decoration:none;border:2px solid transparent;transition:background .2s,border-color .2s,color .2s}
+.btn-main{background:var(--cobalt);color:#fff}
+.btn-main:hover{background:var(--cobalt-dk)}
+.btn-line{border-color:var(--ink);color:var(--ink)}
+.btn-line:hover{background:var(--ink);color:#fff}
+
+/* ---------- barre du haut ---------- */
+header.top{position:sticky;top:0;z-index:20;background:rgba(244,247,252,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:28px;height:68px}
+.brand{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:20px;text-decoration:none;margin-right:auto;letter-spacing:-.01em}
+.brand .mark{flex:none;display:block}
+header.top nav{display:flex;gap:26px;font-size:15px;font-weight:500}
+header.top nav a{text-decoration:none;color:var(--muted)}
+header.top nav a:hover{color:var(--ink)}
+header.top .btn{padding:10px 18px;font-size:14.5px;border-radius:10px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:72px 0 88px;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;z-index:-1;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:44px 44px;opacity:.55;
+  -webkit-mask-image:radial-gradient(90% 80% at 75% 40%,#000 20%,transparent 75%);mask-image:radial-gradient(90% 80% at 75% 40%,#000 20%,transparent 75%)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:64px;align-items:center}
+.hero h1{font-size:clamp(42px,5.6vw,78px);max-width:13ch}
+.hero .lead{margin-top:26px;font-size:19px;color:var(--muted);max-width:46ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+.hero-note{margin-top:22px;font-size:14.5px;color:var(--muted)}
+
+/* ---------- maquette interactive ---------- */
+.demo{width:100%}
+.switch{display:inline-flex;padding:4px;border-radius:12px;background:var(--white);border:1px solid var(--line);margin-bottom:14px}
+.switch button{font:600 14px var(--body);color:var(--muted);background:none;border:0;padding:9px 18px;border-radius:9px;cursor:pointer;transition:background .2s,color .2s}
+.switch button[aria-pressed=true]{background:var(--ink);color:#fff}
+.frame{background:var(--white);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 30px 60px -34px rgba(14,26,56,.45)}
+.frame .bar{display:flex;align-items:center;gap:7px;height:38px;padding:0 14px;background:#EAEFF8;border-bottom:1px solid var(--line)}
+.frame .bar i{width:9px;height:9px;border-radius:50%;background:#C4CDE0}
+.frame .bar .url{margin-left:10px;font-size:12px;color:var(--muted);background:#fff;border-radius:6px;padding:3px 12px}
+.site{display:grid;gap:20px;padding:20px 22px 24px;background:#F6EEE1;transition:background-color .6s}
+.t{transition:background-color .6s,color .6s}
+.s-nav{display:flex;align-items:center;gap:16px}
+.s-nav .logo{margin-right:auto;font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:19px;color:#1F5C57}
+.s-nav span{font-size:12.5px;color:#4B4A43}
+.s-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:center}
+.s-hero h3{font-family:Georgia,'Times New Roman',serif;font-size:27px;line-height:1.1;letter-spacing:0;color:#1F5C57}
+.s-hero p{margin-top:10px;font-size:13px;line-height:1.5;color:#4B4A43}
+.s-btn{display:inline-block;margin-top:14px;padding:9px 18px;border-radius:999px;background:#1F5C57;color:#fff;font-size:12.5px;font-weight:600}
+.s-img{position:relative;aspect-ratio:1/1.05;border-radius:14px;overflow:hidden;
+  background:radial-gradient(circle at 34% 30%,#F3CF8E 0 16%,transparent 17%),linear-gradient(165deg,#2F7A72,#1F5C57)}
+.s-img::after{content:'';position:absolute;inset:0;background:
+  linear-gradient(to top right,transparent calc(50% - 1px),#A9B4CF calc(50% - 1px),#A9B4CF calc(50% + 1px),transparent calc(50% + 1px)),
+  linear-gradient(to bottom right,transparent calc(50% - 1px),#A9B4CF calc(50% - 1px),#A9B4CF calc(50% + 1px),transparent calc(50% + 1px)),#E4E9F3;
+  opacity:0;transition:opacity .6s}
+.s-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.s-card{display:grid;gap:3px;padding:12px 13px;border-radius:10px;background:#fff;transition:background-color .6s}
+.s-card b{font-size:13px;color:#1F5C57}
+.s-card span{font-size:12px;color:#6A675D}
+
+.frame[data-mode=wire] .site,.frame[data-mode=wire] .s-card{background:#fff}
+.frame[data-mode=wire] .s-card{border:1px solid var(--line)}
+.frame[data-mode=wire] .s-img::after{opacity:1}
+.frame[data-mode=wire] .t{color:transparent;background-color:#C9D1E3;border-radius:4px;user-select:none}
+.demo figcaption,.demo .cap{margin-top:12px;font-size:13.5px;color:var(--muted)}
+
+/* ---------- sections ---------- */
+section{padding:96px 0}
+.sec-head{max-width:640px;margin-bottom:52px}
+.sec-head h2{font-size:clamp(32px,4vw,50px)}
+.sec-head p{margin-top:18px;color:var(--muted);font-size:18px}
+
+/* pour qui */
+.who{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.who-grid{display:grid;grid-template-columns:repeat(3,1fr)}
+.who-grid>div{padding:6px 34px 6px 0}
+.who-grid>div+div{padding-left:34px;border-left:1px solid var(--line)}
+.who h3{font-size:26px;margin-bottom:12px}
+.who p{color:var(--muted)}
+
+/* methode : une vraie sequence */
+.steps{list-style:none;position:relative;max-width:760px;counter-reset:s}
+.steps::before{content:'';position:absolute;left:21px;top:10px;bottom:10px;width:2px;background:var(--line)}
+.steps li{position:relative;padding:0 0 38px 74px;counter-increment:s}
+.steps li:last-child{padding-bottom:0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:44px;height:44px;border-radius:50%;
+  display:grid;place-items:center;background:var(--paper);border:2px solid var(--cobalt);color:var(--cobalt);font:700 18px var(--display)}
+.steps h3{font-size:25px;margin-bottom:6px}
+.steps p{color:var(--muted);max-width:52ch}
+
+/* avantages */
+.perks{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.perks dl{display:grid;grid-template-columns:1fr 1fr;column-gap:64px}
+.perks .row{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:22px 0;border-top:1px solid var(--line)}
+.perks dt{font:700 20px/1.2 var(--display);letter-spacing:-.01em}
+.perks dd{color:var(--muted);font-size:16px;line-height:1.6}
+
+/* realisation */
+.work-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;align-items:center}
+.work-img{border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 60px -36px rgba(14,26,56,.5)}
+.work-img img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.work h2{font-size:clamp(30px,3.6vw,44px)}
+.work p{margin-top:18px;color:var(--muted)}
+.work .btn{margin-top:28px}
+
+/* contact */
+.contact{background:var(--ink);color:#fff}
+.contact h2{font-size:clamp(34px,4.6vw,60px);max-width:16ch}
+.contact p{margin-top:20px;font-size:19px;color:#C5CEE6;max-width:48ch}
+.contact-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.contact .btn{background:var(--mint);color:var(--ink)}
+.contact .btn:hover{background:#fff}
+.contact .btn-ghost{background:transparent;color:#fff;border-color:#5A6B98}
+.contact .btn-ghost:hover{background:#fff;color:var(--ink);border-color:#fff}
+.btn svg{width:20px;height:20px;flex:none}
+.contact :focus-visible{outline-color:var(--mint)}
+
+footer{padding:30px 0;font-size:14px;color:var(--muted)}
+footer a{color:var(--muted)}
+footer .links{display:flex;flex-wrap:wrap;gap:8px 20px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between}
+
+/* ---------- mobile ---------- */
+@media(max-width:980px){
+  .hero{padding:48px 0 64px}
+  .hero-grid{grid-template-columns:1fr;gap:44px}
+  .hero h1{max-width:none}
+  header.top nav{display:none}
+  .work-grid{grid-template-columns:1fr;gap:34px}
+  .perks dl{grid-template-columns:1fr}
+}
+@media(max-width:720px){
+  body{font-size:16px}
+  .wrap{padding:0 20px}
+  section{padding:68px 0}
+  .sec-head{margin-bottom:36px}
+  .who-grid{grid-template-columns:1fr;gap:28px}
+  .who-grid>div,.who-grid>div+div{padding:0;border-left:0}
+  .who-grid>div+div{padding-top:28px;border-top:1px solid var(--line)}
+  .perks .row{grid-template-columns:1fr;gap:6px}
+  .hero-actions .btn,.contact-actions .btn{width:100%}
+  header.top .btn{padding:9px 14px}
+  .brand{font-size:18px}
+  .s-hero h3{font-size:22px}
+  .site{padding:16px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .t,.site,.s-card,.s-img::after{transition:none}
+}
+</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "name": "VotreDev", "url": "https://votredev.fr/", "inLanguage": "fr-FR"}, {"@context": "https://schema.org", "@type": "ProfessionalService", "name": "VotreDev", "url": "https://votredev.fr/", "description": "Création de sites web sur mesure pour indépendants, petites entreprises et associations : maquettes, design, développement et mise en ligne.", "sameAs": ["https://www.malt.fr/profile/vincentdhelft"]}]</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="#top" class="brand" aria-label="VotreDev, accueil">
+      <svg class="mark" viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#2B46F5"/><path d="M17 19 32 47" stroke="#fff" stroke-width="8" stroke-linecap="round" fill="none"/><path d="M32 47 47 19" stroke="#C8F0DD" stroke-width="8" stroke-linecap="round" fill="none"/></svg>
+      <span>VotreDev</span>
+    </a>
+    <nav aria-label="Navigation principale">
+      <a href="#methode">Méthode</a>
+      <a href="#avantages">Ce que vous obtenez</a>
+      <a href="#realisation">Réalisation</a>
+    </nav>
+    <a class="btn btn-main" href="#contact">Me contacter</a>
+  </div>
+</header>
+
+<main id="top">
+
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Des sites sur mesure, de la maquette à la mise en ligne.</h1>
+      <p class="lead">Je conçois et développe des sites web pour les indépendants, les petites entreprises et les associations. Clairs, rapides et fidèles à votre image.</p>
+      <div class="hero-actions">
+        <a class="btn btn-main" href="https://www.malt.fr/profile/vincentdhelft" target="_blank" rel="noopener">Me contacter sur Malt</a>
+        <a class="btn btn-line" href="#methode">Voir ma méthode</a>
+      </div>
+    </div>
+
+    <div class="demo">
+      <div class="switch" role="group" aria-label="Choisir la vue de l'exemple">
+        <button type="button" id="b-wire" aria-pressed="true">Maquette</button>
+        <button type="button" id="b-design" aria-pressed="false">Site fini</button>
+      </div>
+      <div class="frame" id="frame" data-mode="wire">
+        <div class="bar"><i></i><i></i><i></i><span class="url">atelier-sillage.fr</span></div>
+        <div class="site">
+          <div class="s-nav">
+            <b class="logo t">Sillage</b>
+            <span class="t">Pièces</span><span class="t">Atelier</span><span class="t">Contact</span>
+          </div>
+          <div class="s-hero">
+            <div>
+              <h3 class="t">Des céramiques faites main, une à une.</h3>
+              <p class="t">Vaisselle et objets du quotidien, tournés et émaillés dans l'atelier.</p>
+              <span class="s-btn t">Voir les pièces</span>
+            </div>
+            <div class="s-img" aria-hidden="true"></div>
+          </div>
+          <div class="s-row">
+            <div class="s-card"><b class="t">Bols</b><span class="t">dès 28 €</span></div>
+            <div class="s-card"><b class="t">Assiettes</b><span class="t">dès 24 €</span></div>
+            <div class="s-card"><b class="t">Vases</b><span class="t">dès 45 €</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="cap">Exemple fictif : la même page en maquette, puis en design.</p>
+    </div>
+  </div>
+</div>
+
+<section class="who" id="pour-qui">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Un site à la mesure de votre activité.</h2>
+    </div>
+    <div class="who-grid">
+      <div>
+        <h3>Indépendants</h3>
+        <p>Un site qui présente clairement votre activité et donne envie de vous contacter.</p>
+      </div>
+      <div>
+        <h3>Petites entreprises</h3>
+        <p>Une présence en ligne cohérente avec l'image de votre marque, simple à faire évoluer.</p>
+      </div>
+      <div>
+        <h3>Associations</h3>
+        <p>Un site lisible pour informer, présenter vos actions et rassembler autour de votre projet.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="methode">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>De votre besoin au site en ligne.</h2>
+      <p>Je vous accompagne à chaque étape. Vous savez où on en est, et vous validez avant que l'on avance.</p>
+    </div>
+    <ol class="steps">
+      <li>
+        <h3>Définir vos besoins</h3>
+        <p>On clarifie vos objectifs, votre public et ce que le site doit permettre de faire.</p>
+      </li>
+      <li>
+        <h3>Réaliser les maquettes</h3>
+        <p>Vous voyez la structure et le parcours des pages avant que le moindre détail soit développé.</p>
+      </li>
+      <li>
+        <h3>Soigner le design</h3>
+        <p>Couleurs, typographie et images sont choisies pour correspondre à l'identité de votre marque.</p>
+      </li>
+      <li>
+        <h3>Développer le site</h3>
+        <p>Un site rapide, responsive et optimisé pour les moteurs de recherche.</p>
+      </li>
+      <li>
+        <h3>Mettre en ligne</h3>
+        <p>Je m'occupe de la publication. Ensuite, le site reste simple à utiliser et à faire évoluer.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="perks" id="avantages">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Ce que vous obtenez.</h2>
+    </div>
+    <dl>
+      <div class="row"><dt>Sur mesure</dt><dd>Un site pensé pour votre projet, pas un modèle appliqué tel quel.</dd></div>
+      <div class="row"><dt>Rapide</dt><dd>Des pages légères qui s'affichent vite, sur ordinateur comme sur mobile.</dd></div>
+      <div class="row"><dt>Responsive</dt><dd>Un affichage adapté au téléphone, à la tablette et à l'ordinateur.</dd></div>
+      <div class="row"><dt>Bien référencé</dt><dd>Une structure et des contenus optimisés pour les moteurs de recherche.</dd></div>
+      <div class="row"><dt>Identité cohérente</dt><dd>Un design qui reflète l'image de votre marque, partout sur le site.</dd></div>
+      <div class="row"><dt>Évolutif</dt><dd>Simple à utiliser, et à faire évoluer quand votre activité change.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="work" id="realisation">
+  <div class="wrap work-grid">
+    <div class="work-img">
+      <img src="img/malte-events.webp" alt="Catamaran vu du ciel au large de Malte, photo d'accueil du site Malte Events" loading="lazy" width="1200" height="800">
+    </div>
+    <div>
+      <h2>Un exemple : Malte Events.</h2>
+      <p>Le site d'une agence qui organise des EVG et des EVJF à Malte. Le simulateur de prix est placé dès la première page : le visiteur compose son séjour, voit le total en direct, puis envoie sa demande par WhatsApp ou par mail.</p>
+      <a class="btn btn-line" href="https://malteevents.fr/" target="_blank" rel="noopener">Voir le site</a>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Parlons de votre site.</h2>
+    <p>Décrivez-moi votre projet : votre activité, vos besoins, vos délais. Écrivez-moi par mail ou sur WhatsApp, je vous réponds rapidement.</p>
+    <div class="contact-actions">
+      <a class="btn" href="mailto:eventsmalte@gmail.com?subject=Demande%20de%20site%20web&amp;body=Bonjour%2C%0A%0AJe%20souhaite%20cr%C3%A9er%20un%20site%20web.%0A%0AMon%20activit%C3%A9%20%3A%20%0AMes%20besoins%20%3A%20%0AMes%20d%C3%A9lais%20%3A%20%0A%0AMerci%20!">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        Écrire un mail
+      </a>
+      <a class="btn" href="https://wa.me/33642565568?text=Bonjour%2C%20je%20souhaite%20cr%C3%A9er%20un%20site%20web.%20Voici%20mon%20projet%20%3A%20" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5Z"/></svg>
+        Écrire sur WhatsApp
+      </a>
+      <a class="btn btn-ghost" href="https://www.malt.fr/profile/vincentdhelft" target="_blank" rel="noopener">Me contacter sur Malt</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>VotreDev, création de sites web sur mesure</span>
+    <span class="links"><a href="/site-web-independant/">Indépendants</a><a href="/site-web-petite-entreprise/">Petites entreprises</a><a href="/site-web-association/">Associations</a></span>
+    <span>© 2026 · Réalisé par <a href="https://votredev.fr/">votredev.fr</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var frame=document.getElementById('frame');
+  var bw=document.getElementById('b-wire'), bd=document.getElementById('b-design');
+  var touched=false;
+  function set(mode){
+    frame.setAttribute('data-mode',mode);
+    bw.setAttribute('aria-pressed',mode==='wire'?'true':'false');
+    bd.setAttribute('aria-pressed',mode==='design'?'true':'false');
+  }
+  bw.addEventListener('click',function(){touched=true;set('wire');});
+  bd.addEventListener('click',function(){touched=true;set('design');});
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){ set('design'); }
+  else { setTimeout(function(){ if(!touched) set('design'); },1500); }
+})();
+</script>
+</body>
+</html>
